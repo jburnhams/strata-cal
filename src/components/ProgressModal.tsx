@@ -10,7 +10,7 @@ export const ProgressModal = ({ progress, total, status }: ProgressModalProps) =
   const percentage = total > 0 ? Math.round((progress / total) * 100) : 0;
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 backdrop-blur-sm">
+    <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/50 backdrop-blur-xs">
       <div className="bg-white rounded-xl shadow-2xl p-8 max-w-md w-full mx-4">
         <h3 className="text-xl font-bold text-gray-900 mb-4">Generating PDF</h3>
 

@@ -45,7 +45,7 @@ const AutoScaleModal = ({ children, onClose }: AutoScaleModalProps) => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm cursor-pointer"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-xs cursor-pointer"
       onClick={onClose}
     >
        <div
@@ -388,7 +388,7 @@ export default function App() {
       />
 
       {/* Header */}
-      <header className="bg-white border-b border-gray-200 sticky top-0 z-10 shadow-sm">
+      <header className="bg-white border-b border-gray-200 sticky top-0 z-10 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-y-4">
           <div className="flex items-center gap-3">
             <div className="bg-blue-600 p-2 rounded-lg text-white">
@@ -402,7 +402,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 sm:gap-4">
-             <div className="flex items-center bg-gray-100 rounded-md px-3 py-1.5 shadow-sm border border-gray-200">
+             <div className="flex items-center bg-gray-100 rounded-md px-3 py-1.5 shadow-xs border border-gray-200">
                 <span className="text-xs text-gray-500 mr-2 uppercase tracking-wide font-bold">Year</span>
                 <input
                   type="number"
@@ -418,21 +418,21 @@ export default function App() {
                   onBlur={(e) => {
                      // Ensure valid year on blur if needed
                   }}
-                  className="bg-transparent w-16 text-sm font-semibold outline-none"
+                  className="bg-transparent w-16 text-sm font-semibold outline-hidden"
                 />
              </div>
 
              <div className="hidden sm:flex items-center bg-gray-100 p-1 rounded-lg border border-gray-200 h-10">
                 <button
                   onClick={() => setViewMode('thumbnail')}
-                  className={`flex items-center gap-2 px-3 py-1.5 rounded-md text-sm font-medium transition-all ${viewMode === 'thumbnail' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-900'}`}
+                  className={`flex items-center gap-2 px-3 py-1.5 rounded-md text-sm font-medium transition-all ${viewMode === 'thumbnail' ? 'bg-white text-gray-900 shadow-xs' : 'text-gray-500 hover:text-gray-900'}`}
                 >
                   <LayoutGrid size={16} />
                   <span>Thumbnail</span>
                 </button>
                 <button
                   onClick={() => setViewMode('full')}
-                  className={`flex items-center gap-2 px-3 py-1.5 rounded-md text-sm font-medium transition-all ${viewMode === 'full' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-900'}`}
+                  className={`flex items-center gap-2 px-3 py-1.5 rounded-md text-sm font-medium transition-all ${viewMode === 'full' ? 'bg-white text-gray-900 shadow-xs' : 'text-gray-500 hover:text-gray-900'}`}
                 >
                   <Maximize size={16} />
                   <span>Full</span>
@@ -450,7 +450,7 @@ export default function App() {
              <button
                 onClick={handleReverse}
                 disabled={isAnyAnalyzing}
-                className="flex items-center justify-center w-10 h-10 text-gray-700 bg-white border border-gray-300 rounded-full font-medium hover:bg-gray-50 transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex items-center justify-center w-10 h-10 text-gray-700 bg-white border border-gray-300 rounded-full font-medium hover:bg-gray-50 transition-colors shadow-xs disabled:opacity-50 disabled:cursor-not-allowed"
                 title="Reverse Image Order"
              >
                 <ArrowLeftRight size={18} />
@@ -459,7 +459,7 @@ export default function App() {
              <button
                 onClick={handleRandomize}
                 disabled={isAnyAnalyzing}
-                className="flex items-center justify-center w-10 h-10 text-gray-700 bg-white border border-gray-300 rounded-full font-medium hover:bg-gray-50 transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex items-center justify-center w-10 h-10 text-gray-700 bg-white border border-gray-300 rounded-full font-medium hover:bg-gray-50 transition-colors shadow-xs disabled:opacity-50 disabled:cursor-not-allowed"
                 title="Randomize Image Order"
              >
                 <Shuffle size={18} />
@@ -468,7 +468,7 @@ export default function App() {
              <button
                 onClick={() => bulkInputRef.current?.click()}
                 disabled={isAnyAnalyzing}
-                className="flex items-center gap-2 px-4 py-2 text-gray-700 bg-white border border-gray-300 rounded-full font-medium hover:bg-gray-50 transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex items-center gap-2 px-4 py-2 text-gray-700 bg-white border border-gray-300 rounded-full font-medium hover:bg-gray-50 transition-colors shadow-xs disabled:opacity-50 disabled:cursor-not-allowed"
                 title="Upload up to 12 images at once (populates from January)"
              >
                 <Upload size={18} />
@@ -480,7 +480,7 @@ export default function App() {
               disabled={isGeneratingPdf || isAnyAnalyzing}
               className={`
                 flex items-center gap-2 px-6 py-2 rounded-full font-semibold text-white shadow-lg transition-all
-                ${(isGeneratingPdf || isAnyAnalyzing) ? 'bg-gray-400 cursor-not-allowed' : 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 hover:shadow-blue-200'}
+                ${(isGeneratingPdf || isAnyAnalyzing) ? 'bg-gray-400 cursor-not-allowed' : 'bg-linear-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 hover:shadow-blue-200'}
               `}
              >
                {isGeneratingPdf ? (
@@ -497,7 +497,7 @@ export default function App() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-grow p-6 bg-gray-50">
+      <main className="grow p-6 bg-gray-50">
         <div className="max-w-7xl mx-auto">
 
           {viewMode === 'thumbnail' ? (
@@ -518,7 +518,7 @@ export default function App() {
                     onDragEnd={handleDragEnd}
                     onDrop={(e) => handleDrop(e, month.monthIndex)}
                     className={`
-                      bg-white rounded-xl shadow-sm border p-4 transition-all relative
+                      bg-white rounded-xl shadow-xs border p-4 transition-all relative
                       ${draggedIndex === month.monthIndex ? 'opacity-40 scale-95' : 'opacity-100 hover:shadow-md'}
                       ${dragOverIndex === month.monthIndex ? 'border-blue-500 ring-2 ring-blue-200 bg-blue-50' : 'border-gray-100'}
                       ${!isAnyAnalyzing ? 'cursor-grab active:cursor-grabbing' : ''}
