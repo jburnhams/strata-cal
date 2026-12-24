@@ -72,12 +72,12 @@ export const PhotoUploader: React.FC<Props> = ({ data, onUpload, onClear, onRege
               </button>
              )}
           </div>
-          <div className="absolute bottom-0 left-0 right-0 p-2 bg-gradient-to-t from-black/70 to-transparent text-white text-sm font-medium flex justify-between items-end">
+          <div className="absolute bottom-0 left-0 right-0 p-2 bg-linear-to-t from-black/70 to-transparent text-white text-sm font-medium flex justify-between items-end">
              <span className="flex items-center gap-2">
                 <span className="w-3 h-3 rounded-full border border-white" style={{backgroundColor: data.accentColor}}></span>
                 {data.name}
              </span>
-             {data.isDefault && <span className="text-[10px] bg-white/20 px-1.5 py-0.5 rounded">Default</span>}
+             {data.isDefault && <span className="text-[10px] bg-white/20 px-1.5 py-0.5 rounded-sm">Default</span>}
           </div>
         </>
       ) : (

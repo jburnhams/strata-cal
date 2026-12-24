@@ -187,21 +187,21 @@ const DraggableTitle: React.FC<DraggableTitleProps> = ({ data, isInteractive, on
            
            <button 
              onClick={() => { onFontChange(FontStyle.Handwriting, data.monthIndex); setIsMenuOpen(false); }}
-             className={`text-left px-3 py-2 rounded hover:bg-gray-100 ${data.fontStyle === FontStyle.Handwriting ? 'bg-blue-50 text-blue-600' : 'text-gray-700'}`}
+             className={`text-left px-3 py-2 rounded-sm hover:bg-gray-100 ${data.fontStyle === FontStyle.Handwriting ? 'bg-blue-50 text-blue-600' : 'text-gray-700'}`}
            >
              <span className="font-handwriting text-xl">Handwriting</span>
            </button>
            
            <button 
              onClick={() => { onFontChange(FontStyle.Display, data.monthIndex); setIsMenuOpen(false); }}
-             className={`text-left px-3 py-2 rounded hover:bg-gray-100 ${data.fontStyle === FontStyle.Display ? 'bg-blue-50 text-blue-600' : 'text-gray-700'}`}
+             className={`text-left px-3 py-2 rounded-sm hover:bg-gray-100 ${data.fontStyle === FontStyle.Display ? 'bg-blue-50 text-blue-600' : 'text-gray-700'}`}
            >
              <span className="font-display text-xl font-bold uppercase">Display</span>
            </button>
            
            <button 
              onClick={() => { onFontChange(FontStyle.Serif, data.monthIndex); setIsMenuOpen(false); }}
-             className={`text-left px-3 py-2 rounded hover:bg-gray-100 ${data.fontStyle === FontStyle.Serif ? 'bg-blue-50 text-blue-600' : 'text-gray-700'}`}
+             className={`text-left px-3 py-2 rounded-sm hover:bg-gray-100 ${data.fontStyle === FontStyle.Serif ? 'bg-blue-50 text-blue-600' : 'text-gray-700'}`}
            >
              <span className="font-serif text-xl font-bold">Serif</span>
            </button>
@@ -226,7 +226,7 @@ export const CalendarPreview = forwardRef<HTMLDivElement, Props>(({ year, monthD
           <React.Fragment key={data.monthIndex}>
             {/* PAGE 1: Photo Page (Full Bleed with Border) */}
             <div 
-              className="relative overflow-hidden page-break-after-always bg-white mb-8 shadow-sm print:mb-0 print:shadow-none group/page box-border"
+              className="relative overflow-hidden page-break-after-always bg-white mb-8 shadow-xs print:mb-0 print:shadow-none group/page box-border"
               style={{ 
                 width: `${A4_WIDTH_PX}px`, 
                 height: `${A4_HEIGHT_PX}px`,
@@ -265,7 +265,7 @@ export const CalendarPreview = forwardRef<HTMLDivElement, Props>(({ year, monthD
                             />
                             {/* Hover effect for upload */}
                             <div className="absolute inset-0 bg-black/0 hover:bg-black/10 transition-colors flex items-center justify-center pointer-events-none">
-                                <div className="opacity-0 group-hover/uploader:opacity-100 bg-white/90 text-gray-900 px-6 py-3 rounded-full shadow-xl transform translate-y-4 group-hover/uploader:translate-y-0 transition-all flex items-center gap-2 font-medium backdrop-blur-sm">
+                                <div className="opacity-0 group-hover/uploader:opacity-100 bg-white/90 text-gray-900 px-6 py-3 rounded-full shadow-xl transform translate-y-4 group-hover/uploader:translate-y-0 transition-all flex items-center gap-2 font-medium backdrop-blur-xs">
                                   <Upload size={18} />
                                   Change Photo
                                 </div>
@@ -279,7 +279,7 @@ export const CalendarPreview = forwardRef<HTMLDivElement, Props>(({ year, monthD
                           className="absolute bottom-8 left-8 z-30 opacity-0 group-hover/page:opacity-100 transition-opacity"
                           data-html2canvas-ignore="true"
                         >
-                          <label className="cursor-pointer group/palette flex items-center gap-2 bg-white/90 backdrop-blur-sm p-3 rounded-full shadow-lg hover:scale-105 transition-transform">
+                          <label className="cursor-pointer group/palette flex items-center gap-2 bg-white/90 backdrop-blur-xs p-3 rounded-full shadow-lg hover:scale-105 transition-transform">
                             <input 
                               type="color" 
                               value={data.accentColor}
@@ -287,7 +287,7 @@ export const CalendarPreview = forwardRef<HTMLDivElement, Props>(({ year, monthD
                               className="w-0 h-0 opacity-0 absolute"
                             />
                             <div 
-                              className="w-8 h-8 rounded-full border-2 border-white shadow-sm"
+                              className="w-8 h-8 rounded-full border-2 border-white shadow-xs"
                               style={{ backgroundColor: data.accentColor }} 
                             />
                             <Palette size={20} className="text-gray-700" />
@@ -310,7 +310,7 @@ export const CalendarPreview = forwardRef<HTMLDivElement, Props>(({ year, monthD
 
             {/* PAGE 2: Grid/Planner Page */}
             <div 
-              className="relative bg-white p-12 flex flex-col page-break-after-always mb-8 shadow-sm print:mb-0 print:shadow-none"
+              className="relative bg-white p-12 flex flex-col page-break-after-always mb-8 shadow-xs print:mb-0 print:shadow-none"
               style={{ width: `${A4_WIDTH_PX}px`, height: `${A4_HEIGHT_PX}px` }}
             >
               {/* Header */}
@@ -337,7 +337,7 @@ export const CalendarPreview = forwardRef<HTMLDivElement, Props>(({ year, monthD
               </div>
 
               {/* Calendar Grid */}
-              <div className="grid grid-cols-7 flex-grow border-l border-t border-gray-200">
+              <div className="grid grid-cols-7 grow border-l border-t border-gray-200">
                 {grid.map((cell, idx) => (
                   <div 
                     key={idx} 
