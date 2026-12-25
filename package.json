@@ -5,7 +5,7 @@
   "type": "module",
   "description": "A template for React + TypeScript web applications with comprehensive testing setup",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=26"
   },
   "scripts": {
     "dev": "vite",
