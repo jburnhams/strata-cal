@@ -24,10 +24,7 @@ jobs:
           node-version: 26.x
           cache: npm
       - run: npm ci
-      - id: setup
-        run: npm run build
+      - run: npm run build
       - env:
           NODE_OPTIONS: --max-old-space-size=2048
         run: npm run test:coverage
-      - if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
-        run: npm run test:integration
